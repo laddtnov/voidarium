@@ -944,24 +944,28 @@ document.getElementById('dest-toggle').addEventListener('click', () => {
   };
 
   // collapsed: only hosts. searching: only matches, hosts auto-expand around child hits
+  // returns whether the host row is visible for this query
+  function renderEntry(e, q) {
+    let kidHit = false;
+    for (const k of e.kids) {
+      const hit = !!q && k.name.includes(q);
+      const showKid = q ? hit : e.open;
+      k.li.style.display = showKid ? '' : 'none';
+      kidHit = kidHit || hit;
+    }
+    const visible = !q || e.name.includes(q) || kidHit;
+    e.li.style.display = visible ? '' : 'none';
+    const expanded = q ? kidHit : e.open;
+    e.li.classList.toggle('open', expanded);
+    if (e.caret) e.caret.setAttribute('aria-expanded', expanded);
+    return visible;
+  }
+
   function render() {
     const q = search.value.trim().toLowerCase();
     for (const sec of sections) {
       let anyVisible = false;
-      for (const e of sec.entries) {
-        let kidHit = false;
-        for (const k of e.kids) {
-          const hit = !!q && k.name.includes(q);
-          k.li.style.display = (q ? hit : e.open) ? '' : 'none';
-          kidHit = kidHit || hit;
-        }
-        const visible = !q || e.name.includes(q) || kidHit;
-        e.li.style.display = visible ? '' : 'none';
-        const expanded = q ? kidHit : e.open;
-        e.li.classList.toggle('open', expanded);
-        if (e.caret) e.caret.setAttribute('aria-expanded', expanded);
-        anyVisible = anyVisible || visible;
-      }
+      for (const e of sec.entries) anyVisible = renderEntry(e, q) || anyVisible;
       sec.head.style.display = anyVisible ? '' : 'none';
     }
   }
