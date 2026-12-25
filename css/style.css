@@ -488,3 +488,10 @@ a.glow-btn {
   .info-panel.hidden { transform: translateY(30px); }
   .hud-bottom-left { display: none; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-sub,
+  .info-panel::after,
+  .panel-desc::after { animation: none; }
+  .info-panel { transition: none; }
+}
