@@ -799,6 +799,9 @@ const panelDistance = document.getElementById('panel-distance');
 const panelSize = document.getElementById('panel-size');
 const panelDesc = document.getElementById('panel-desc');
 const panelRelated = document.getElementById('panel-related');
+const panelConstellation = document.getElementById('panel-constellation');
+const panelDiscovered = document.getElementById('panel-discovered');
+const panelFacts = document.getElementById('panel-facts');
 const hudCoords = document.getElementById('hud-coords');
 const hudZoom = document.getElementById('hud-zoom');
 const hudTarget = document.getElementById('hud-target');
@@ -824,6 +827,14 @@ function openPanel(o) {
   panelClass.textContent = d.class + (o.parent ? '  ·  inside ' + o.parent.data.name : '');
   panelDistance.textContent = d.distance;
   panelSize.textContent = d.size;
+  panelConstellation.textContent = d.constellation;
+  panelDiscovered.textContent = d.discovered;
+  panelFacts.replaceChildren(...d.facts.map((fact) => {
+    const li = document.createElement('li');
+    li.textContent = fact;
+    return li;
+  }));
+  panel.scrollTop = 0;
   panel.classList.remove('hidden');
 
   // terminal typewriter
