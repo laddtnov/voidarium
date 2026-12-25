@@ -804,6 +804,7 @@ const panelConstellation = document.getElementById('panel-constellation');
 const panelDiscovered = document.getElementById('panel-discovered');
 const panelFacts = document.getElementById('panel-facts');
 const panelVisibility = document.getElementById('panel-visibility');
+const panelLight = document.getElementById('panel-light');
 const VISIBILITY_LABEL = {
   eye: 'NAKED EYE',
   binoculars: 'BINOCULARS',
@@ -828,6 +829,32 @@ const TYPE_LABEL = {
 
 let typeTimer = null;
 
+// [upper limit in years, what Earth was like when the light set out]
+const LIGHT_ERAS = [
+  [200, ''],
+  [600, ', during the Renaissance'],
+  [1500, ', in the Middle Ages'],
+  [5200, ', in ancient times'],
+  [11700, ', before writing existed'],
+  [2.58e6, ', during the Ice Age'],
+  [66e6, ', after the dinosaurs died out'],
+  [230e6, ', when dinosaurs ruled'],
+  [539e6, ', before the dinosaurs'],
+  [4.54e9, ', before animals existed'],
+  [Infinity, ', before Earth existed'],
+];
+
+// a light-year is a year of travel, so the distance text already holds the age
+function lightAge(distance) {
+  const m = distance.match(/([\d.,]+)( million| billion)? ly/);
+  if (!m) return '';
+  const scale = { ' million': 1e6, ' billion': 1e9 }[m[2]] ?? 1;
+  const years = Number(m[1].replaceAll(',', '')) * scale;
+  if (!years) return '';
+  const era = LIGHT_ERAS.find(([limit]) => years < limit)[1];
+  return `Light left about ${m[1]}${m[2] ?? ''} years ago${era}.`;
+}
+
 function relatedChip(r) {
   const chip = document.createElement('button');
   chip.className = 'panel-chip';
@@ -844,6 +871,7 @@ function openPanel(o) {
   panelClass.textContent = d.class + (o.parent ? '  ·  inside ' + o.parent.data.name : '');
   panelDistance.textContent = d.distance;
   panelSize.textContent = d.size;
+  panelLight.textContent = lightAge(d.distance);
   panelVisibility.textContent = VISIBILITY_LABEL[d.visibility];
   panelVisibility.className = 'panel-visibility ' + d.visibility;
   panelConstellation.textContent = d.constellation;
