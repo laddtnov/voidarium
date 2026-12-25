@@ -846,13 +846,14 @@ const LIGHT_ERAS = [
 
 // a light-year is a year of travel, so the distance text already holds the age
 function lightAge(distance) {
-  const m = distance.match(/([\d.,]+)( million| billion)? ly/);
-  if (!m) return '';
-  const scale = { ' million': 1e6, ' billion': 1e9 }[m[2]] ?? 1;
-  const years = Number(m[1].replaceAll(',', '')) * scale;
+  if (!distance.includes(' ly')) return '';
+  const words = distance.split(' ly')[0].split(' ');
+  const unit = ['million', 'billion'].includes(words.at(-1)) ? words.pop() : '';
+  const count = words.at(-1).replace('~', '');
+  const years = Number(count.replaceAll(',', '')) * ({ million: 1e6, billion: 1e9 }[unit] ?? 1);
   if (!years) return '';
   const era = LIGHT_ERAS.find(([limit]) => years < limit)[1];
-  return `Light left about ${m[1]}${m[2] ?? ''} years ago${era}.`;
+  return `Light left about ${[count, unit].filter(Boolean).join(' ')} years ago${era}.`;
 }
 
 function relatedChip(r) {
