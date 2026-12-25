@@ -35,7 +35,7 @@ jobs:
           node-version: 24
 
       - name: Install Vercel CLI
-        run: npm install -g vercel@latest
+        run: npm install -g --ignore-scripts vercel@69.10.0
 
       - name: Pull Vercel project settings
         env:
