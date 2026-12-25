@@ -85,7 +85,7 @@ const galaxiesData = {
       spinSpeed: 0.00012,
       distance: '~23 million ly',
       size: '~76,000 ly across',
-      visibility: 'telescope',
+      visibility: 'binoculars',
       constellation: 'Canes Venatici',
       discovered: '1773 (Messier)',
       facts: [
@@ -103,7 +103,7 @@ const galaxiesData = {
       spinSpeed: 0.00009,
       distance: '~29.3 million ly',
       size: '~49,000 ly across',
-      visibility: 'telescope',
+      visibility: 'binoculars',
       constellation: 'Virgo',
       discovered: '1781 (Méchain)',
       facts: [
@@ -234,7 +234,7 @@ const galaxiesData = {
       discovered: '1826 (Dunlop)',
       facts: [
         'Star formation is scattered unevenly across it.',
-        'Its nickname comes from that disordered shape.'
+        'It is nicknamed the Topsy Turvy Galaxy.'
       ],
       desc: 'A lopsided barred spiral with no clear center of rotation, likely still recovering from a past collision. Prolific at forming stars for its modest size — and home to one of the most extreme neutron stars ever clocked.'
     },
@@ -303,7 +303,7 @@ const galaxiesData = {
       size: 'up to ~4 million ly across (disputed)',
       visibility: 'telescope',
       constellation: 'Serpens',
-      discovered: '1790 (W. Herschel)',
+      discovered: '1890 (E. D. Swift)',
       facts: [
         'It dominates the galaxy cluster Abell 2029.',
         'Its faint halo makes its true size hard to define.'
@@ -339,12 +339,12 @@ const galaxiesData = {
       size: '~150,000 ly across',
       visibility: 'telescope',
       constellation: 'Cassiopeia',
-      discovered: '1968 (Paolo Maffei)',
+      discovered: '1967 (Paolo Maffei)',
       facts: [
         'It is named after astronomer Paolo Maffei.',
         'Without the dust it would be a prominent galaxy in our sky.'
       ],
-      desc: 'A giant elliptical hiding directly behind the dust and stars of the Milky Way\'s own disk, in a region astronomers call the Zone of Avoidance. Invisible in ordinary light, it was only discovered in 1968 by looking in infrared.'
+      desc: 'A giant elliptical hiding directly behind the dust and stars of the Milky Way\'s own disk, in a region astronomers call the Zone of Avoidance. Invisible in ordinary light, it was only discovered in 1967 by looking in infrared.'
     },
     {
       id: 'cygnus-a', name: 'CYGNUS A', type: 'galaxy',
@@ -414,7 +414,7 @@ const galaxiesData = {
       discovered: '1785 (W. Herschel)',
       facts: [
         'It is catalogued as NGC 4038 and NGC 4039.',
-        'The encounter began a few hundred million years ago.'
+        'They first passed through each other about 600 million years ago.'
       ],
       desc: 'Two spiral galaxies caught mid-collision, flung apart into long curving tails of stars that gave them their name. Already the crash has triggered a firestorm of star formation — over a thousand young star clusters have ignited along the wreckage. In a few hundred million years, they will settle into one elliptical galaxy — a preview of the Milky Way and Andromeda\'s own distant future.'
     },
@@ -470,7 +470,7 @@ const galaxiesData = {
         'It is the brightest galaxy of the Abell 85 cluster.',
         'Its core was likely scoured out by merging black holes.'
       ],
-      desc: 'The central galaxy of the Abell 85 cluster, and record-holder for the largest known galactic core — a diffuse haze of ancient stars so vast that most other giant ellipticals could fit entirely inside it. Zoom in to visit the black hole thought to have grown it.'
+      desc: 'The central galaxy of the Abell 85 cluster, once reported to have the largest galactic core known — a diffuse haze of ancient stars so vast that most other giant ellipticals could fit entirely inside it. Zoom in to visit the black hole thought to have grown it.'
     },
 
     {
@@ -651,7 +651,7 @@ const galaxiesData = {
       discovered: '1990 (cluster survey)',
       facts: [
         'Its size depends on an uncertain distance.',
-        'It may not even be a true member of its cluster.'
+        'Its membership in the cluster was long debated.'
       ],
       desc: 'Possibly the largest star known — roughly 10 billion times the Sun’s volume. Light takes almost 9 hours just to cross its diameter. It sits in the massive open cluster Stephenson 2, deep in the Scutum arm.'
     },
@@ -840,7 +840,7 @@ const galaxiesData = {
       spinSpeed: 0.00007,
       distance: '~6,500 ly',
       size: '~11 ly across',
-      visibility: 'telescope',
+      visibility: 'binoculars',
       constellation: 'Taurus',
       discovered: '1731 (Bevis)',
       facts: [
@@ -1049,7 +1049,7 @@ const galaxiesData = {
       size: '~4.5 billion solar masses',
       visibility: 'none',
       constellation: 'Virgo',
-      discovered: '2000s (weighed)',
+      discovered: '2010 (weighed)',
       facts: [
         'It was weighed from the motion of stars and clusters.',
         'It is one of the heavier black holes in the Virgo Cluster.'
