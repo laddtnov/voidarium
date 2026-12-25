@@ -628,7 +628,7 @@ const galaxiesData = {
       palette: ['--star-red', '--golden-yellow'],
       spinSpeed: 0.0004,
       distance: '~5,900 ly',
-      size: '~1,700 solar radii',
+      size: '~900 solar radii',
       visibility: 'telescope',
       constellation: 'Scutum',
       discovered: '1860 (Bonn survey)',
@@ -636,7 +636,7 @@ const galaxiesData = {
         'Its radius estimate carries large uncertainty.',
         'Its brightness varies over roughly two years.'
       ],
-      desc: 'One of the largest known stars. Placed at the center of the Solar System, its surface would extend past the orbit of Jupiter. Despite the enormous volume, its bloated outer layers are thinner than Earth’s atmosphere.'
+      desc: 'One of the largest known stars. Placed at the center of the Solar System, it would engulf Mars and the asteroid belt. Despite the enormous volume, its bloated outer layers are thinner than Earth’s atmosphere.'
     },
     {
       id: 'stephenson-2-18', name: 'STEPHENSON 2-18', type: 'star',
@@ -696,7 +696,7 @@ const galaxiesData = {
       palette: ['--neon-cyan', '--star-white'],
       spinSpeed: 0.0006,
       distance: '~163,000 ly (LMC)',
-      size: '~196 solar masses',
+      size: '~290 solar masses',
       visibility: 'telescope',
       constellation: 'Dorado',
       discovered: '1980s (resolved)',
@@ -704,7 +704,7 @@ const galaxiesData = {
         'It sits in the R136 cluster of the Tarantula Nebula.',
         'It was born even heavier than it is today.'
       ],
-      desc: 'The most massive and one of the most luminous stars known — nearly 5 million times brighter than the Sun. It burns so fiercely that it sheds an Earth’s mass of material every month in a ferocious stellar wind.'
+      desc: 'The most massive and one of the most luminous stars known — about 7 million times brighter than the Sun. It burns so fiercely that it sheds more than an Earth’s mass of material every month in a ferocious stellar wind.'
     },
     {
       id: 'sirius', name: 'SIRIUS', type: 'star',
@@ -1131,7 +1131,7 @@ const galaxiesData = {
       palette: ['--neon-cyan', '--star-white'],
       spinSpeed: 0.0007,
       distance: '~21 million ly',
-      size: '~5 solar masses',
+      size: '~20–30 solar masses (at least 5)',
       visibility: 'none',
       constellation: 'Ursa Major',
       discovered: '2000s (X-ray source)',
@@ -1139,7 +1139,7 @@ const galaxiesData = {
         'It circles its companion in about 8 days.',
         'It was weighed from the companion’s orbit.'
       ],
-      desc: 'A stellar-mass black hole feeding on a Wolf-Rayet companion star, precisely weighed at about five Suns — one of the few black holes outside the Milky Way with a directly measured mass, shining brighter in X-rays than almost any other point source in its galaxy.'
+      desc: 'A stellar-mass black hole feeding on a Wolf-Rayet companion star. Its orbit sets a floor of about five Suns, with 20–30 most likely — one of the few black holes outside the Milky Way weighed this way, and a brilliant X-ray source in its galaxy.'
     },
     {
       id: 'm51-uls1', name: 'M51-ULS-1', type: 'neutron',

@@ -51,7 +51,8 @@ const camera = {
 };
 
 let mapRotation = 0;
-let spinning = true;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let spinning = !reduceMotion;                 // the SPIN button opts back in
 const MAP_SPIN_SPEED = 0.000028;              // rad / ms — one turn ≈ 3.7 min
 
 function worldToScreen(wx, wy) {
@@ -803,6 +804,7 @@ const panelConstellation = document.getElementById('panel-constellation');
 const panelDiscovered = document.getElementById('panel-discovered');
 const panelFacts = document.getElementById('panel-facts');
 const panelVisibility = document.getElementById('panel-visibility');
+const panelLight = document.getElementById('panel-light');
 const VISIBILITY_LABEL = {
   eye: 'NAKED EYE',
   binoculars: 'BINOCULARS',
@@ -827,6 +829,33 @@ const TYPE_LABEL = {
 
 let typeTimer = null;
 
+// [upper limit in years, what Earth was like when the light set out]
+const LIGHT_ERAS = [
+  [200, ''],
+  [600, ', during the Renaissance'],
+  [1500, ', in the Middle Ages'],
+  [5200, ', in ancient times'],
+  [11700, ', before writing existed'],
+  [2.58e6, ', during the Ice Age'],
+  [66e6, ', after the dinosaurs died out'],
+  [230e6, ', when dinosaurs ruled'],
+  [539e6, ', before the dinosaurs'],
+  [4.54e9, ', before animals existed'],
+  [Infinity, ', before Earth existed'],
+];
+
+// a light-year is a year of travel, so the distance text already holds the age
+function lightAge(distance) {
+  if (!distance.includes(' ly')) return '';
+  const words = distance.split(' ly')[0].split(' ');
+  const unit = ['million', 'billion'].includes(words.at(-1)) ? words.pop() : '';
+  const count = words.at(-1).replace('~', '');
+  const years = Number(count.replaceAll(',', '')) * ({ million: 1e6, billion: 1e9 }[unit] ?? 1);
+  if (!years) return '';
+  const era = LIGHT_ERAS.find(([limit]) => years < limit)[1];
+  return `Light left about ${[count, unit].filter(Boolean).join(' ')} years ago${era}.`;
+}
+
 function relatedChip(r) {
   const chip = document.createElement('button');
   chip.className = 'panel-chip';
@@ -843,6 +872,7 @@ function openPanel(o) {
   panelClass.textContent = d.class + (o.parent ? '  ·  inside ' + o.parent.data.name : '');
   panelDistance.textContent = d.distance;
   panelSize.textContent = d.size;
+  panelLight.textContent = lightAge(d.distance);
   panelVisibility.textContent = VISIBILITY_LABEL[d.visibility];
   panelVisibility.className = 'panel-visibility ' + d.visibility;
   panelConstellation.textContent = d.constellation;
@@ -857,12 +887,14 @@ function openPanel(o) {
 
   // terminal typewriter
   clearInterval(typeTimer);
-  panelDesc.textContent = '';
+  panelDesc.textContent = reduceMotion ? d.desc : '';
   let i = 0;
-  typeTimer = setInterval(() => {
-    panelDesc.textContent = d.desc.slice(0, ++i);
-    if (i >= d.desc.length) clearInterval(typeTimer);
-  }, 11);
+  if (!reduceMotion) {
+    typeTimer = setInterval(() => {
+      panelDesc.textContent = d.desc.slice(0, ++i);
+      if (i >= d.desc.length) clearInterval(typeTimer);
+    }, 11);
+  }
 
   // related chips: a galaxy shows its residents, a resident shows its siblings
   const related = o.parent
@@ -908,6 +940,7 @@ document.getElementById('btn-overview').addEventListener('click', () => {
 });
 
 const btnSpin = document.getElementById('btn-spin');
+if (!spinning) btnSpin.textContent = '▶ SPIN';
 btnSpin.addEventListener('click', () => {
   spinning = !spinning;
   btnSpin.textContent = spinning ? '⏸ SPIN' : '▶ SPIN';
@@ -1013,6 +1046,7 @@ document.getElementById('dest-toggle').addEventListener('click', () => {
 let lastT = performance.now();
 
 function updatePhysics(dt) {
+  if (reduceMotion && !spinning) return;
   if (spinning) mapRotation += MAP_SPIN_SPEED * dt;
   for (const o of objects) {
     o.angle += o.data.spinSpeed * dt;
@@ -1030,7 +1064,7 @@ function updateCamera(dt) {
   }
 
   // ease camera toward targets (frame-rate independent)
-  const k = 1 - Math.exp(-dt * 0.004);
+  const k = reduceMotion ? 1 : 1 - Math.exp(-dt * 0.004);
   camera.x += (camera.tx - camera.x) * k;
   camera.y += (camera.ty - camera.y) * k;
   camera.zoom += (camera.tz - camera.zoom) * k;
@@ -1092,7 +1126,7 @@ function frame(t) {
   updatePhysics(dt);
   updateCamera(dt);
   checkArrival();
-  renderScene(t);
+  renderScene(reduceMotion && !spinning ? 0 : t);   // frozen clock stops twinkle and pulse
   updateHud();
 
   requestAnimationFrame(frame);

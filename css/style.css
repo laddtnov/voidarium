@@ -392,6 +392,14 @@ a.glow-btn {
 .panel-visibility.none { color: var(--text-dim); }
 .panel-visibility.none::before { content: '○ '; }
 
+.panel-light {
+  margin-bottom: 14px;
+  font-size: 0.62rem;
+  line-height: 1.5;
+  color: var(--golden-yellow);
+}
+.panel-light:empty { display: none; }
+
 .panel-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -487,4 +495,11 @@ a.glow-btn {
   .info-panel { right: 12px; left: 12px; width: auto; top: auto; bottom: 12px; transform: none; max-height: 60vh; }
   .info-panel.hidden { transform: translateY(30px); }
   .hud-bottom-left { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-sub,
+  .info-panel::after,
+  .panel-desc::after { animation: none; }
+  .info-panel { transition: none; }
 }

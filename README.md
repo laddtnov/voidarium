@@ -48,7 +48,7 @@ Voidarium is a zero-dependency universe map rendered entirely on a single `<canv
 - **Click-to-travel** — smooth exponential camera flights; arrival triggers the info panel
 - **Level-of-detail reveal** — interior objects appear only when their host galaxy fills enough of the screen, and hidden objects can't be clicked
 - **Orbit lock** — when you visit an object inside a spinning galaxy, the camera follows it around its orbit; drag or scroll to break the lock
-- **Holographic info cards** — scanline-swept panels with a VT323 typewriter effect: distance, size, visibility (naked eye to not visible), constellation, discovery, description and two key facts
+- **Holographic info cards** — scanline-swept panels with a VT323 typewriter effect: distance, size, visibility (naked eye to not visible), constellation, discovery, how long ago its light left, description and two key facts
 - **Free navigation** — drag to pan, scroll to zoom toward the cursor, destinations drawer grouping galaxies by region (Local Group, Nearby, Distant) with collapsible residents and type-colored dots
 - **Search & related objects** — filter the destinations drawer by name; each info card lists clickable chips for a galaxy's residents or an object's neighbors
 - **Deep links** — `?goto=ton-618` flies to an object on load; add `&snap=1` to jump there instantly
