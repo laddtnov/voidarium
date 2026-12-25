@@ -308,7 +308,8 @@ a.glow-btn {
   backdrop-filter: blur(14px);
   box-shadow: 0 0 30px rgba(0, 240, 255, 0.15), inset 0 0 40px rgba(0, 240, 255, 0.04);
   clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
-  overflow: hidden;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 .info-panel.hidden {
@@ -409,6 +410,16 @@ a.glow-btn {
 }
 @keyframes caret { 50% { opacity: 0; } }
 
+.panel-facts {
+  list-style: none;
+  margin-top: 14px;
+  font-size: 0.66rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+.panel-facts li { position: relative; padding-left: 14px; margin-top: 6px; }
+.panel-facts li::before { content: '›'; position: absolute; left: 0; color: var(--golden-yellow); }
+
 .panel-related {
   display: flex;
   flex-wrap: wrap;
@@ -455,7 +466,7 @@ a.glow-btn {
 /* ── Small screens ── */
 @media (max-width: 720px) {
   .destinations { display: none; }
-  .info-panel { right: 12px; left: 12px; width: auto; top: auto; bottom: 12px; transform: none; }
+  .info-panel { right: 12px; left: 12px; width: auto; top: auto; bottom: 12px; transform: none; max-height: 60vh; }
   .info-panel.hidden { transform: translateY(30px); }
   .hud-bottom-left { display: none; }
 }
