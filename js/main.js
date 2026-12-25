@@ -802,6 +802,14 @@ const panelRelated = document.getElementById('panel-related');
 const panelConstellation = document.getElementById('panel-constellation');
 const panelDiscovered = document.getElementById('panel-discovered');
 const panelFacts = document.getElementById('panel-facts');
+const panelVisibility = document.getElementById('panel-visibility');
+const VISIBILITY_LABEL = {
+  eye: 'NAKED EYE',
+  binoculars: 'BINOCULARS',
+  telescope: 'TELESCOPE',
+  none: 'NOT VISIBLE',
+};
+const CHIP_LIMIT = 6;
 const hudCoords = document.getElementById('hud-coords');
 const hudZoom = document.getElementById('hud-zoom');
 const hudTarget = document.getElementById('hud-target');
@@ -819,6 +827,14 @@ const TYPE_LABEL = {
 
 let typeTimer = null;
 
+function relatedChip(r) {
+  const chip = document.createElement('button');
+  chip.className = 'panel-chip';
+  chip.textContent = r.data.name;
+  chip.addEventListener('click', () => travelTo(r));
+  return chip;
+}
+
 function openPanel(o) {
   const d = o.data;
   panelType.textContent = TYPE_LABEL[d.type];
@@ -827,6 +843,8 @@ function openPanel(o) {
   panelClass.textContent = d.class + (o.parent ? '  ·  inside ' + o.parent.data.name : '');
   panelDistance.textContent = d.distance;
   panelSize.textContent = d.size;
+  panelVisibility.textContent = VISIBILITY_LABEL[d.visibility];
+  panelVisibility.className = 'panel-visibility ' + d.visibility;
   panelConstellation.textContent = d.constellation;
   panelDiscovered.textContent = d.discovered;
   panelFacts.replaceChildren(...d.facts.map((fact) => {
@@ -850,13 +868,20 @@ function openPanel(o) {
   const related = o.parent
     ? objects.filter((x) => x.parent === o.parent && x !== o)
     : objects.filter((x) => x.parent === o);
-  panelRelated.innerHTML = '';
-  for (const r of related) {
-    const chip = document.createElement('button');
-    chip.className = 'panel-chip';
-    chip.textContent = r.data.name;
-    chip.addEventListener('click', () => travelTo(r));
-    panelRelated.appendChild(chip);
+  // long lists collapse; never hide just one chip behind a "+1 more"
+  const shown = related.length > CHIP_LIMIT + 1 ? related.slice(0, CHIP_LIMIT) : related;
+  panelRelated.replaceChildren(...shown.map(relatedChip));
+  const rest = related.slice(shown.length);
+  if (rest.length) {
+    const more = document.createElement('button');
+    more.className = 'panel-chip more';
+    more.textContent = `+${rest.length} more`;
+    more.addEventListener('click', () => {
+      const chips = rest.map(relatedChip);
+      more.replaceWith(...chips);
+      chips[0].focus();
+    });
+    panelRelated.appendChild(more);
   }
 }
 

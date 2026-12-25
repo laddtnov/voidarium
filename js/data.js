@@ -3,6 +3,7 @@
 
    Top-level objects (galaxies, lone black holes, voids):
      x, y     → world coordinates (map units)
+     visibility → 'eye' | 'binoculars' | 'telescope' | 'none' (badge on the info card)
      constellation, discovered, facts[2] → shown on the info card (every object)
      region   → galaxies only: 'Local Group' | 'Nearby Universe' | 'Distant Universe'
                 (drawer grouping; a galaxy without one is not listed)
@@ -30,6 +31,7 @@ const galaxiesData = {
       spinSpeed: 0.00010,
       distance: '0 ly — you are here',
       size: '~105,700 ly across',
+      visibility: 'eye',
       constellation: 'Sagittarius (core)',
       discovered: 'Known since antiquity',
       facts: [
@@ -47,6 +49,7 @@ const galaxiesData = {
       spinSpeed: 0.00008,
       distance: '2.54 million ly',
       size: '~220,000 ly across',
+      visibility: 'eye',
       constellation: 'Andromeda',
       discovered: 'c. 964 (al-Sufi)',
       facts: [
@@ -64,6 +67,7 @@ const galaxiesData = {
       spinSpeed: 0.00013,
       distance: '2.73 million ly',
       size: '~60,000 ly across',
+      visibility: 'binoculars',
       constellation: 'Triangulum',
       discovered: '1654 (Hodierna)',
       facts: [
@@ -81,6 +85,7 @@ const galaxiesData = {
       spinSpeed: 0.00012,
       distance: '~23 million ly',
       size: '~76,000 ly across',
+      visibility: 'telescope',
       constellation: 'Canes Venatici',
       discovered: '1773 (Messier)',
       facts: [
@@ -98,6 +103,7 @@ const galaxiesData = {
       spinSpeed: 0.00009,
       distance: '~29.3 million ly',
       size: '~49,000 ly across',
+      visibility: 'telescope',
       constellation: 'Virgo',
       discovered: '1781 (Méchain)',
       facts: [
@@ -115,6 +121,7 @@ const galaxiesData = {
       spinSpeed: 0.00011,
       distance: '~20.9 million ly',
       size: '~170,000 ly across',
+      visibility: 'binoculars',
       constellation: 'Ursa Major',
       discovered: '1781 (Méchain)',
       facts: [
@@ -132,6 +139,7 @@ const galaxiesData = {
       spinSpeed: 0.00005,
       distance: '~53.5 million ly',
       size: '~120,000 ly across',
+      visibility: 'telescope',
       constellation: 'Virgo',
       discovered: '1781 (Messier)',
       facts: [
@@ -149,6 +157,7 @@ const galaxiesData = {
       spinSpeed: 0.00014,
       distance: '~163,000 ly',
       size: '~32,600 ly across',
+      visibility: 'eye',
       constellation: 'Dorado / Mensa',
       discovered: 'Known since antiquity',
       facts: [
@@ -166,6 +175,7 @@ const galaxiesData = {
       spinSpeed: 0.00007,
       distance: '~12 million ly',
       size: '~60,000 ly across',
+      visibility: 'binoculars',
       constellation: 'Centaurus',
       discovered: '1826 (Dunlop)',
       facts: [
@@ -183,6 +193,7 @@ const galaxiesData = {
       spinSpeed: 0.00012,
       distance: '~500 million ly',
       size: '~150,000 ly across',
+      visibility: 'telescope',
       constellation: 'Sculptor',
       discovered: '1941 (Zwicky)',
       facts: [
@@ -200,6 +211,7 @@ const galaxiesData = {
       spinSpeed: 0.00016,
       distance: '~12 million ly',
       size: '~37,000 ly across',
+      visibility: 'binoculars',
       constellation: 'Ursa Major',
       discovered: '1774 (Bode)',
       facts: [
@@ -217,6 +229,7 @@ const galaxiesData = {
       spinSpeed: 0.00015,
       distance: '~15 million ly',
       size: '~50,000 ly across',
+      visibility: 'telescope',
       constellation: 'Reticulum',
       discovered: '1826 (Dunlop)',
       facts: [
@@ -234,6 +247,7 @@ const galaxiesData = {
       spinSpeed: 0.00010,
       distance: '~11.4 million ly',
       size: '~70,000 ly across',
+      visibility: 'binoculars',
       constellation: 'Sculptor',
       discovered: '1783 (C. Herschel)',
       facts: [
@@ -251,6 +265,7 @@ const galaxiesData = {
       spinSpeed: 0.00004,
       distance: '~5.8 billion ly',
       size: '~200,000 ly across',
+      visibility: 'telescope',
       constellation: 'Phoenix',
       discovered: '2010 (cluster found)',
       facts: [
@@ -268,6 +283,7 @@ const galaxiesData = {
       spinSpeed: 0.00006,
       distance: '~10.8 billion ly',
       size: 'unresolved — quasar outshines it',
+      visibility: 'none',
       constellation: 'Canes Venatici',
       discovered: '1957 (as a blue star)',
       facts: [
@@ -285,6 +301,7 @@ const galaxiesData = {
       spinSpeed: 0.00003,
       distance: '~1.04 billion ly',
       size: 'up to ~4 million ly across (disputed)',
+      visibility: 'telescope',
       constellation: 'Serpens',
       discovered: '1790 (W. Herschel)',
       facts: [
@@ -302,6 +319,7 @@ const galaxiesData = {
       spinSpeed: 0.00006,
       distance: '~55 million ly',
       size: '~120,000 ly across',
+      visibility: 'telescope',
       constellation: 'Virgo',
       discovered: '1779 (Köhler)',
       facts: [
@@ -319,6 +337,7 @@ const galaxiesData = {
       spinSpeed: 0.00005,
       distance: '~9.8 million ly',
       size: '~150,000 ly across',
+      visibility: 'telescope',
       constellation: 'Cassiopeia',
       discovered: '1968 (Paolo Maffei)',
       facts: [
@@ -336,6 +355,7 @@ const galaxiesData = {
       spinSpeed: 0.00005,
       distance: '~760 million ly',
       size: 'radio jets span ~300,000 ly',
+      visibility: 'telescope',
       constellation: 'Cygnus',
       discovered: '1939 (radio)',
       facts: [
@@ -353,6 +373,7 @@ const galaxiesData = {
       spinSpeed: 0.00009,
       distance: '~61 million ly',
       size: '~110,000 ly across',
+      visibility: 'telescope',
       constellation: 'Eridanus',
       discovered: '1835 (J. Herschel)',
       facts: [
@@ -370,6 +391,7 @@ const galaxiesData = {
       spinSpeed: 0.00004,
       distance: '~65 million ly',
       size: '~150,000 ly across',
+      visibility: 'telescope',
       constellation: 'Hydra',
       discovered: '1791 (W. Herschel)',
       facts: [
@@ -387,6 +409,7 @@ const galaxiesData = {
       spinSpeed: 0.00013,
       distance: '~45 million ly',
       size: 'tidal tails span ~500,000 ly',
+      visibility: 'telescope',
       constellation: 'Corvus',
       discovered: '1785 (W. Herschel)',
       facts: [
@@ -404,6 +427,7 @@ const galaxiesData = {
       spinSpeed: 0.00018,
       distance: '~11 million ly',
       size: '~10,000 ly across',
+      visibility: 'telescope',
       constellation: 'Camelopardalis',
       discovered: '1788 (W. Herschel)',
       facts: [
@@ -421,6 +445,7 @@ const galaxiesData = {
       spinSpeed: 0.00008,
       distance: '~47 million ly',
       size: '~170,000 ly across',
+      visibility: 'telescope',
       constellation: 'Cetus',
       discovered: '1780 (Méchain)',
       facts: [
@@ -438,6 +463,7 @@ const galaxiesData = {
       spinSpeed: 0.00003,
       distance: '~700 million ly',
       size: 'core alone ~20,000 ly wide',
+      visibility: 'telescope',
       constellation: 'Cetus',
       discovered: '1937 (Holmberg)',
       facts: [
@@ -456,6 +482,7 @@ const galaxiesData = {
       spinSpeed: 0.00012,
       distance: '~200,000 ly',
       size: '~18,900 ly across',
+      visibility: 'eye',
       constellation: 'Tucana',
       discovered: 'Known since antiquity',
       facts: [
@@ -473,6 +500,7 @@ const galaxiesData = {
       spinSpeed: 0.00012,
       distance: '~2.5 million ly',
       size: '~6,500 ly across',
+      visibility: 'telescope',
       constellation: 'Andromeda',
       discovered: '1749 (Le Gentil)',
       facts: [
@@ -490,6 +518,7 @@ const galaxiesData = {
       spinSpeed: 0.00011,
       distance: '~600 million ly',
       size: '~120,000 ly across',
+      visibility: 'telescope',
       constellation: 'Serpens',
       discovered: '1950 (Arthur Hoag)',
       facts: [
@@ -509,6 +538,7 @@ const galaxiesData = {
       spinSpeed: 0.0002,
       distance: '~444 ly',
       size: '~8 ly across (core)',
+      visibility: 'eye',
       constellation: 'Taurus',
       discovered: 'Known since antiquity',
       facts: [
@@ -526,6 +556,7 @@ const galaxiesData = {
       spinSpeed: 0.0001,
       distance: '~17,000 ly',
       size: '~150 ly across',
+      visibility: 'eye',
       constellation: 'Centaurus',
       discovered: 'c. 150 (Ptolemy)',
       facts: [
@@ -543,6 +574,7 @@ const galaxiesData = {
       spinSpeed: 0.00015,
       distance: '~11 million ly',
       size: '~13 ly across',
+      visibility: 'telescope',
       constellation: 'Camelopardalis',
       discovered: '1980s (as a cluster)',
       facts: [
@@ -561,6 +593,7 @@ const galaxiesData = {
       spinSpeed: 0.00015,
       distance: '~2.5 million ly',
       size: '~7 million solar masses',
+      visibility: 'telescope',
       constellation: 'Andromeda',
       discovered: '1953 (Mayall & Eggen)',
       facts: [
@@ -578,6 +611,7 @@ const galaxiesData = {
       spinSpeed: 0.00012,
       distance: '~65 million ly',
       size: 'well over a thousand clusters',
+      visibility: 'telescope',
       constellation: 'Hydra',
       discovered: 'Studied since 1990s',
       facts: [
@@ -595,6 +629,7 @@ const galaxiesData = {
       spinSpeed: 0.0004,
       distance: '~5,900 ly',
       size: '~1,700 solar radii',
+      visibility: 'telescope',
       constellation: 'Scutum',
       discovered: '1860 (Bonn survey)',
       facts: [
@@ -611,6 +646,7 @@ const galaxiesData = {
       spinSpeed: 0.0003,
       distance: '~18,900 ly',
       size: '~2,150 solar radii',
+      visibility: 'telescope',
       constellation: 'Scutum',
       discovered: '1990 (cluster survey)',
       facts: [
@@ -627,6 +663,7 @@ const galaxiesData = {
       spinSpeed: 0.0005,
       distance: '~550 ly',
       size: '~764 solar radii',
+      visibility: 'eye',
       constellation: 'Orion',
       discovered: 'Known since antiquity',
       facts: [
@@ -643,6 +680,7 @@ const galaxiesData = {
       spinSpeed: 0.0006,
       distance: '~7,500 ly',
       size: '~100 solar masses',
+      visibility: 'eye',
       constellation: 'Carina',
       discovered: '1677 (Halley)',
       facts: [
@@ -659,6 +697,7 @@ const galaxiesData = {
       spinSpeed: 0.0006,
       distance: '~163,000 ly (LMC)',
       size: '~196 solar masses',
+      visibility: 'telescope',
       constellation: 'Dorado',
       discovered: '1980s (resolved)',
       facts: [
@@ -675,6 +714,7 @@ const galaxiesData = {
       spinSpeed: 0.0007,
       distance: '~8.6 ly',
       size: '~1.7 solar masses (Sirius A)',
+      visibility: 'eye',
       constellation: 'Canis Major',
       discovered: 'Antiquity (B: 1862)',
       facts: [
@@ -692,6 +732,7 @@ const galaxiesData = {
       spinSpeed: 0.0004,
       distance: '~160,000 ly',
       size: '~1,500–2,000 solar radii',
+      visibility: 'telescope',
       constellation: 'Dorado',
       discovered: '1981 (WOH catalogue)',
       facts: [
@@ -710,6 +751,7 @@ const galaxiesData = {
       spinSpeed: 0.0012,
       distance: '~12 million ly',
       size: '~1.4 solar masses, ~20 km wide',
+      visibility: 'none',
       constellation: 'Ursa Major',
       discovered: '2014 (pulses)',
       facts: [
@@ -726,6 +768,7 @@ const galaxiesData = {
       spinSpeed: 0.0014,
       distance: '~15 million ly',
       size: '~1.4 solar masses, ~20 km wide',
+      visibility: 'none',
       constellation: 'Reticulum',
       discovered: '2019 (pulses)',
       facts: [
@@ -742,6 +785,7 @@ const galaxiesData = {
       spinSpeed: 0.0009,
       distance: '~11.4 million ly',
       size: '~1.4 solar masses, ~20 km wide',
+      visibility: 'none',
       constellation: 'Sculptor',
       discovered: '2020 (giant flare)',
       facts: [
@@ -760,6 +804,7 @@ const galaxiesData = {
       spinSpeed: 0.0003,
       distance: '0 ly — home',
       size: '~120 AU across, to the heliopause',
+      visibility: 'eye',
       constellation: 'All around you',
       discovered: 'Formed 4.6 bn yrs ago',
       facts: [
@@ -778,6 +823,7 @@ const galaxiesData = {
       spinSpeed: 0.00006,
       distance: '~1,344 ly',
       size: '~24 ly across',
+      visibility: 'eye',
       constellation: 'Orion',
       discovered: '1610 (Peiresc)',
       facts: [
@@ -794,6 +840,7 @@ const galaxiesData = {
       spinSpeed: 0.00007,
       distance: '~6,500 ly',
       size: '~11 ly across',
+      visibility: 'telescope',
       constellation: 'Taurus',
       discovered: '1731 (Bevis)',
       facts: [
@@ -810,6 +857,7 @@ const galaxiesData = {
       spinSpeed: 0.00005,
       distance: '~650 ly',
       size: '~2.5 ly across',
+      visibility: 'binoculars',
       constellation: 'Aquarius',
       discovered: 'c. 1824 (Harding)',
       facts: [
@@ -826,6 +874,7 @@ const galaxiesData = {
       spinSpeed: 0.00008,
       distance: '~163,000 ly (LMC)',
       size: '~1,800 ly across',
+      visibility: 'eye',
       constellation: 'Dorado',
       discovered: '1751 (Lacaille)',
       facts: [
@@ -842,6 +891,7 @@ const galaxiesData = {
       spinSpeed: 0.00006,
       distance: '~2.73 million ly',
       size: '~1,500 ly across',
+      visibility: 'telescope',
       constellation: 'Triangulum',
       discovered: '1784 (W. Herschel)',
       facts: [
@@ -859,6 +909,7 @@ const galaxiesData = {
       spinSpeed: 0.00007,
       distance: '~200,000 ly',
       size: '~200 ly across',
+      visibility: 'telescope',
       constellation: 'Tucana',
       discovered: '1826 (Dunlop)',
       facts: [
@@ -875,6 +926,7 @@ const galaxiesData = {
       spinSpeed: 0.0001,
       distance: '~168,000 ly',
       size: '~1.5 ly across (inner ring)',
+      visibility: 'telescope',
       constellation: 'Dorado',
       discovered: '24 February 1987',
       facts: [
@@ -891,6 +943,7 @@ const galaxiesData = {
       spinSpeed: 0.00008,
       distance: '~2.5 million ly',
       size: 'peaked near magnitude 6 in 1885',
+      visibility: 'none',
       constellation: 'Andromeda',
       discovered: 'August 1885',
       facts: [
@@ -907,6 +960,7 @@ const galaxiesData = {
       spinSpeed: 0.00009,
       distance: '~45 million ly',
       size: 'spans thousands of light-years',
+      visibility: 'telescope',
       constellation: 'Corvus',
       discovered: '1990s (infrared)',
       facts: [
@@ -925,6 +979,7 @@ const galaxiesData = {
       spinSpeed: 0.0008,
       distance: '~26,000 ly',
       size: '4.15 million solar masses',
+      visibility: 'none',
       constellation: 'Sagittarius',
       discovered: '1974 (Balick & Brown)',
       facts: [
@@ -941,6 +996,7 @@ const galaxiesData = {
       spinSpeed: 0.0006,
       distance: '~53.5 million ly',
       size: '6.5 billion solar masses',
+      visibility: 'none',
       constellation: 'Virgo',
       discovered: 'Imaged 2019',
       facts: [
@@ -957,6 +1013,7 @@ const galaxiesData = {
       spinSpeed: 0.0007,
       distance: '2.54 million ly',
       size: '~140 million solar masses',
+      visibility: 'none',
       constellation: 'Andromeda',
       discovered: '1988 (evidence)',
       facts: [
@@ -973,6 +1030,7 @@ const galaxiesData = {
       spinSpeed: 0.0007,
       distance: '~29.3 million ly',
       size: '~1 billion solar masses',
+      visibility: 'none',
       constellation: 'Virgo',
       discovered: '1996 (Kormendy)',
       facts: [
@@ -989,6 +1047,7 @@ const galaxiesData = {
       spinSpeed: 0.0006,
       distance: '~55 million ly',
       size: '~4.5 billion solar masses',
+      visibility: 'none',
       constellation: 'Virgo',
       discovered: '2000s (weighed)',
       facts: [
@@ -1005,6 +1064,7 @@ const galaxiesData = {
       spinSpeed: 0.0006,
       distance: '~760 million ly',
       size: '~2.5 billion solar masses',
+      visibility: 'none',
       constellation: 'Cygnus',
       discovered: '2003 (weighed)',
       facts: [
@@ -1021,6 +1081,7 @@ const galaxiesData = {
       spinSpeed: 0.0009,
       distance: '~47 million ly',
       size: '~15 million solar masses',
+      visibility: 'none',
       constellation: 'Cetus',
       discovered: '1990s (water masers)',
       facts: [
@@ -1037,6 +1098,7 @@ const galaxiesData = {
       spinSpeed: 0.0004,
       distance: '~700 million ly',
       size: '~40 billion solar masses',
+      visibility: 'none',
       constellation: 'Cetus',
       discovered: '2019',
       facts: [
@@ -1053,6 +1115,7 @@ const galaxiesData = {
       spinSpeed: 0.0006,
       distance: '~12 million ly',
       size: '~55 million solar masses',
+      visibility: 'none',
       constellation: 'Centaurus',
       discovered: 'Imaged 2021 (jet base)',
       facts: [
@@ -1069,6 +1132,7 @@ const galaxiesData = {
       spinSpeed: 0.0007,
       distance: '~21 million ly',
       size: '~5 solar masses',
+      visibility: 'none',
       constellation: 'Ursa Major',
       discovered: '2000s (X-ray source)',
       facts: [
@@ -1085,6 +1149,7 @@ const galaxiesData = {
       spinSpeed: 0.0008,
       distance: '~23 million ly',
       size: 'compact object + blue supergiant companion',
+      visibility: 'none',
       constellation: 'Canes Venatici',
       discovered: '2021 (transit report)',
       facts: [
@@ -1101,6 +1166,7 @@ const galaxiesData = {
       spinSpeed: 0.0007,
       distance: '~500 million ly',
       size: 'tens of solar masses',
+      visibility: 'none',
       constellation: 'Sculptor',
       discovered: '2000s (Chandra)',
       facts: [
@@ -1118,6 +1184,7 @@ const galaxiesData = {
       spinSpeed: 0.0005,
       distance: '~10.8 billion ly',
       size: '~66 billion solar masses',
+      visibility: 'telescope',
       constellation: 'Canes Venatici',
       discovered: '1957 (quasar: 1970)',
       facts: [
@@ -1134,6 +1201,7 @@ const galaxiesData = {
       spinSpeed: 0.0004,
       distance: '~5.8 billion ly',
       size: '~100 billion solar masses',
+      visibility: 'none',
       constellation: 'Phoenix',
       discovered: '2010 (cluster found)',
       facts: [
@@ -1151,6 +1219,7 @@ const galaxiesData = {
       spinSpeed: 0.0006,
       distance: '~61 million ly',
       size: '~70 million solar masses (estimated)',
+      visibility: 'none',
       constellation: 'Eridanus',
       discovered: '2005 (weighed)',
       facts: [
@@ -1167,6 +1236,7 @@ const galaxiesData = {
       spinSpeed: 0.0006,
       distance: '~65 million ly',
       size: 'billions of solar masses (inferred)',
+      visibility: 'none',
       constellation: 'Hydra',
       discovered: 'Inferred only',
       facts: [
@@ -1183,6 +1253,7 @@ const galaxiesData = {
       spinSpeed: 0.0005,
       distance: '~1.04 billion ly',
       size: '~40–100 billion solar masses (inferred)',
+      visibility: 'none',
       constellation: 'Serpens',
       discovered: 'Inferred only',
       facts: [
@@ -1199,6 +1270,7 @@ const galaxiesData = {
       spinSpeed: 0.0007,
       distance: '~2.5 million ly',
       size: '~2–3 million solar masses',
+      visibility: 'none',
       constellation: 'Andromeda',
       discovered: '1980s (stellar motions)',
       facts: [
@@ -1217,6 +1289,7 @@ const galaxiesData = {
       spinSpeed: 0.00002,
       distance: '~700 million ly',
       size: '~330 million ly across',
+      visibility: 'none',
       constellation: 'Boötes',
       discovered: '1981 (Kirshner et al.)',
       facts: [
@@ -1233,6 +1306,7 @@ const galaxiesData = {
       spinSpeed: 0.00002,
       distance: 'begins ~75 million ly away',
       size: '~150–300 million ly across',
+      visibility: 'none',
       constellation: 'Aquila (direction)',
       discovered: '1987 (Tully & Fisher)',
       facts: [
@@ -1249,6 +1323,7 @@ const galaxiesData = {
       spinSpeed: 0.00002,
       distance: '~1.8 billion ly',
       size: 'up to ~1 billion ly across',
+      visibility: 'none',
       constellation: 'Eridanus',
       discovered: '2015 (reported)',
       facts: [
