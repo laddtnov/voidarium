@@ -374,8 +374,23 @@ a.glow-btn {
   font-size: 0.64rem;
   letter-spacing: 0.16em;
   color: var(--text-dim);
-  margin: 6px 0 16px;
+  margin: 6px 0 10px;
 }
+
+.panel-visibility {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 3px 8px;
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  border: 1px solid currentColor;
+  color: var(--terminal-green);
+}
+.panel-visibility::before { content: '◉ '; }
+.panel-visibility.binoculars { color: var(--neon-cyan); }
+.panel-visibility.telescope { color: var(--golden-yellow); }
+.panel-visibility.none { color: var(--text-dim); }
+.panel-visibility.none::before { content: '○ '; }
 
 .panel-stats {
   display: grid;
@@ -443,6 +458,7 @@ a.glow-btn {
   box-shadow: var(--glow-cyan);
   background: rgba(0, 240, 255, 0.15);
 }
+.panel-chip.more { color: var(--golden-yellow); border-style: dashed; }
 
 /* ── Atmosphere overlays ── */
 .crt-overlay {
