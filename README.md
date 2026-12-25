@@ -34,7 +34,7 @@ Voidarium is a zero-dependency universe map rendered entirely on a single `<canv
 
 **The Milky Way got roomier.** With a dozen objects now sharing its interior — including Sirius, the brightest star in Earth's night sky, and its hidden white-dwarf companion — the galaxy's radius grew and every resident was respaced so nothing crowds its neighbors.
 
-**A full gallery of galaxy varieties**, all reusing the same particle-based renderer with different shape flags: elliptical radio galaxy (Cygnus A, whose black hole may have a fainter companion caught mid-merger), barred spiral (NGC 1300), elliptical shell galaxy (NGC 3923 — concentric rings of stars still settling after a merger), colliding spirals (the Antennae Galaxies), dwarf starburst (NGC 1569), Seyfert galaxy (M77, the namesake of the entire active-galaxy class), and Type-cD galaxy (Holm 15A, holder of the largest known galactic core, anchored by a ~40-billion-solar-mass black hole).
+**A full gallery of galaxy varieties**, all reusing the same particle-based renderer with different shape flags: elliptical radio galaxy (Cygnus A, whose black hole may have a fainter companion caught mid-merger), barred spiral (NGC 1300), elliptical shell galaxy (NGC 3923 — concentric rings of stars still settling after a merger), colliding spirals (the Antennae Galaxies), dwarf starburst (NGC 1569), Seyfert galaxy (M77, the namesake of the entire active-galaxy class), and Type-cD galaxy (Holm 15A, once reported to have the largest known galactic core, anchored by a ~40-billion-solar-mass black hole).
 
 **Two kinds of star cluster.** The Pleiades render as a loose scatter of bright young stars still wrapped in the blue haze of the reflection nebula they're passing through; Omega Centauri renders as a dense, symmetric ball of hundreds of faint stars packed tightly toward its core — the same visual grammar, tuned by a single `globular` flag.
 
@@ -50,8 +50,9 @@ Voidarium is a zero-dependency universe map rendered entirely on a single `<canv
 - **Orbit lock** — when you visit an object inside a spinning galaxy, the camera follows it around its orbit; drag or scroll to break the lock
 - **Holographic info cards** — scanline-swept panels with a VT323 typewriter effect: distance, size, visibility (naked eye to not visible), constellation, discovery, how long ago its light left, description and two key facts
 - **Free navigation** — drag to pan, scroll to zoom toward the cursor, destinations drawer grouping galaxies by region (Local Group, Nearby, Distant) with collapsible residents and type-colored dots
-- **Search & related objects** — filter the destinations drawer by name; each info card lists clickable chips for a galaxy's residents or an object's neighbors
+- **Search & related objects** — filter the destinations drawer by name; each info card lists clickable chips for a galaxy's residents or an object's neighbors (long lists collapse behind "+N more")
 - **Deep links** — `?goto=ton-618` flies to an object on load; add `&snap=1` to jump there instantly
+- **Accessibility** — with reduced motion on, the map starts still (SPIN turns it on), the camera jumps and card text appears at once; the destinations drawer offers a non-canvas way to reach objects
 - **Physically flavored rendering** — Keplerian accretion disks whose inner particles orbit faster and pass behind/in front of the event horizon, pulsing supergiants with diffraction spikes, sweeping lighthouse beams on neutron stars, ring and elliptical galaxy particle distributions, parallax starfield
 
 ## ✦ Running it
